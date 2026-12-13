@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lutron Scene Fade",
+        "description": "Reads keypad scene levels from the RadioRA 2 main repeater at {host} (taken from your Lutron integration) and adds services to fade those scenes over long periods."
+      }
+    },
+    "abort": {
+      "already_configured": "Lutron Scene Fade is already set up.",
+      "single_instance_allowed": "Lutron Scene Fade is already set up.",
+      "lutron_not_configured": "Set up the Lutron (RadioRA 2) integration first."
+    }
+  },
+  "services": {
+    "fade_to_scene": {
+      "name": "Fade to scene",
+      "description": "Gradually move every light in a RadioRA 2 keypad scene to its programmed level over a long period.",
+      "fields": {
+        "scene": {
+          "name": "Scene",
+          "description": "A Lutron keypad scene entity, e.g. scene.kp_store_phantom_bright."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "How long the whole transition should take."
+        },
+        "curve": {
+          "name": "Curve",
+          "description": "linear moves at a constant rate; ease_in_out starts and ends gently."
+        },
+        "min_step": {
+          "name": "Step size",
+          "description": "Target change per command, in percent. Smaller means more commands."
+        },
+        "min_interval": {
+          "name": "Minimum interval",
+          "description": "Never command the same light more often than this."
+        },
+        "max_interval": {
+          "name": "Maximum interval",
+          "description": "Longest single glide a dimmer is asked to do."
+        },
+        "include_trim": {
+          "name": "Include trim assignments",
+          "description": "Also use levels from high-end-trim assignments (normally only plain GOTO_LEVEL ones are used)."
+        }
+      }
+    },
+    "stop": {
+      "name": "Stop fade",
+      "description": "Stop fading the given lights, or every active fade if none are given. Lights finish their current short glide and then hold.",
+      "fields": {
+        "entity_id": {
+          "name": "Lights",
+          "description": "Lights to stop. Leave empty to stop all."
+        }
+      }
+    },
+    "get_scene": {
+      "name": "Get scene levels",
+      "description": "Return the programmed levels of a keypad scene and any active fades.",
+      "fields": {
+        "scene": {
+          "name": "Scene",
+          "description": "A Lutron keypad scene entity."
+        },
+        "include_trim": {
+          "name": "Include trim assignments",
+          "description": "Mark trim-type assignments as used."
+        }
+      }
+    },
+    "reload": {
+      "name": "Reload scenes",
+      "description": "Download DbXmlInfo.xml from the repeater again, e.g. after reprogramming."
+    }
+  }
+}

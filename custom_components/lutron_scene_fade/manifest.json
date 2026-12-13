@@ -1,0 +1,18 @@
+{
+  "domain": "lutron_scene_fade",
+  "name": "Lutron Scene Fade",
+  "after_dependencies": [
+    "lutron"
+  ],
+  "codeowners": [
+    "@BWilky"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/BWilky/lutron_scene_fade",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/BWilky/lutron_scene_fade/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

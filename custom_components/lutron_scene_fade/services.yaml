@@ -1,0 +1,72 @@
+fade_to_scene:
+  fields:
+    scene:
+      required: true
+      selector:
+        entity:
+          filter:
+            integration: lutron
+            domain: scene
+    duration:
+      required: true
+      example: "00:30:00"
+      selector:
+        duration:
+    curve:
+      default: linear
+      selector:
+        select:
+          options:
+            - linear
+            - ease_in_out
+    min_step:
+      default: 1.0
+      selector:
+        number:
+          min: 0.4
+          max: 25
+          step: 0.1
+          unit_of_measurement: "%"
+    min_interval:
+      default: 15
+      selector:
+        number:
+          min: 1
+          max: 3600
+          unit_of_measurement: s
+    max_interval:
+      default: 120
+      selector:
+        number:
+          min: 1
+          max: 3600
+          unit_of_measurement: s
+    include_trim:
+      default: false
+      selector:
+        boolean:
+
+stop:
+  fields:
+    entity_id:
+      selector:
+        entity:
+          multiple: true
+          filter:
+            integration: lutron
+
+get_scene:
+  fields:
+    scene:
+      required: true
+      selector:
+        entity:
+          filter:
+            integration: lutron
+            domain: scene
+    include_trim:
+      default: false
+      selector:
+        boolean:
+
+reload:
